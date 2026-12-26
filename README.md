@@ -2,6 +2,8 @@
 
 ### AI-Powered Financial Customer Support Platform
 
+**Live Demo:** https://supportmind-ai-1.onrender.com
+
 SupportMindAI is an AI-powered financial customer support platform that helps customers raise complaints, track support cases, and receive policy-based assistance. It helps administrators investigate customer issues using relevant financial records and AI-generated recommendations while keeping final decisions under human control.
 
 ## 1. Overview
