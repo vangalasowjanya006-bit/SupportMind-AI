@@ -1,0 +1,16 @@
+Enterprise Agentic Support - Customer FAQ
+
+Q: How do I check if I was charged twice?
+A: Start a conversation with the AI Support Assistant and mention the charge or subscription. The assistant will review your verified transaction history and check for duplicate completed charges within a 72-hour window.
+
+Q: Why do I see a pending charge and a completed charge for the same amount?
+A: A pending charge is usually a temporary bank authorization hold, not a final charge. Pending holds typically clear within 3 to 5 business days.
+
+Q: How long does a refund take?
+A: Refunds up to $100 with verified duplicate charges are approved automatically in this demo platform as simulated actions. Refunds over $100 require human manager review. In real banking systems, refunds take 5 to 10 business days to appear on statements.
+
+Q: Can I continue an existing support conversation?
+A: Yes. Open any case or conversation thread from "My Support Cases" or the chat sidebar and send a follow-up message. The assistant retains your conversation context.
+
+Q: How can I reach a human support manager?
+A: Ask the assistant to escalate your case at any time, or if your request involves missing policy information or exceeds automatic approval limits, it will be routed to the human approval queue automatically.
