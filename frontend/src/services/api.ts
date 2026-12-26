@@ -421,6 +421,7 @@ export const api = {
   getDemoTestingGuide: () =>
     request<{
       available: boolean;
+      demo_accounts_enabled?: boolean;
       overview: string;
       status_mapping: Array<{ internal: string; customer: string; messaging: string }>;
       scenarios: Array<{

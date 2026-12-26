@@ -694,15 +694,24 @@ export function TestingGuideModal({
     if (!open) return;
     setLoading(true);
     setError(null);
-    Promise.all([
-      api.getDemoTestingGuide(),
-      api.getDemoAccounts().catch(() => null),
-    ])
-      .then(([res, accounts]) => {
+    setAdminCreds(null);
+    api
+      .getDemoTestingGuide()
+      .then((res) => {
         setGuide(res);
         if (res.scenarios.length > 0) setActiveId(res.scenarios[0].id);
-        if (accounts?.admin) {
-          setAdminCreds({ email: accounts.admin.email, password: accounts.admin.password });
+        if (res.demo_accounts_enabled) {
+          api
+            .getDemoAccounts()
+            .then((accounts) => {
+              if (accounts?.admin) {
+                setAdminCreds({
+                  email: accounts.admin.email,
+                  password: accounts.admin.password,
+                });
+              }
+            })
+            .catch(() => setAdminCreds(null));
         }
       })
       .catch((err) => setError((err as Error).message || "Testing guide could not be loaded."))

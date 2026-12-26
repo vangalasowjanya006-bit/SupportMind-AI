@@ -17,10 +17,11 @@ RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY backend/ ./
 COPY knowledge_base/ /knowledge_base/
+COPY docs/TESTING_GUIDE.md /docs/TESTING_GUIDE.md
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:8000/health || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD sh -c 'curl -fsS http://127.0.0.1:${PORT:-8000}/health || exit 1'
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

@@ -126,15 +126,16 @@ PostgreSQL is exposed on host port `5433` in the local Docker configuration.
 
 ## 7. Demo Access
 
-SupportMindAI includes synthetic demo customer accounts and an administrator account for exploring the application.
+Use the **Testing Guide** inside the application to walk through the five synthetic financial support scenarios. Demo account and credential APIs remain disabled in production.
 
-- Open the application and navigate to the login page.
-- Expand the **For Demo** section.
-- Browse administrator and customer demo accounts.
-- Search customers by name, Customer ID, or email.
-- Use the provided demo account option to access the application.
+**Admin Demo Account (Local Demo Only — Synthetic Data)**
 
-Demo credentials are maintained separately from the public repository.
+| Field | Value |
+|---|---|
+| Email | `admin@supportmind.demo` |
+| Password | `admin@supportmind.password` |
+
+> **Local Demo Only:** These credentials apply strictly to local Docker / synthetic testing. Production admin credentials are configured independently through Render environment variables using a different password and are never exposed through the application or APIs.
 
 ## 8. Testing Guide
 

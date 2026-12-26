@@ -9,6 +9,7 @@ Usage (from backend/):
     python -m app.database.seed
 """
 
+import os
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -24,9 +25,15 @@ def seed_database(db: Session) -> dict:
     settings = get_settings()
 
     # 1. Ensure admin user exists ONLY if explicitly configured via environment variables
+    # Never overwrite an existing admin account's password.
     admin_created = False
-    admin_email = settings.demo_admin_email.strip().lower()
-    admin_password = settings.demo_admin_password.strip()
+    admin_email = (os.getenv("ADMIN_EMAIL") or settings.demo_admin_email).strip().lower()
+    admin_password = (os.getenv("ADMIN_PASSWORD") or settings.demo_admin_password).strip()
+    if settings.app_env.lower() == "production" and admin_password == "admin@supportmind.password":
+        raise RuntimeError(
+            "Refusing to seed production admin with the local demo password. "
+            "Set a distinct strong DEMO_ADMIN_PASSWORD (or ADMIN_PASSWORD) in Render environment variables."
+        )
     if admin_email and admin_password:
         existing_admin = db.scalar(select(User).where(User.email == admin_email))
         if existing_admin is None:

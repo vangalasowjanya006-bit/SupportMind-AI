@@ -91,7 +91,12 @@ class Settings(BaseSettings):
                 f"postgresql+psycopg://{encoded_user}:{encoded_password}"
                 f"@{self.postgres_host.strip()}:{self.postgres_port}/{db_name}"
             )
-        return self.database_url.strip()
+        url = self.database_url.strip()
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg://" + url[len("postgres://"):]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + url[len("postgresql://"):]
+        return url
 
     @property
     def cors_origin_list(self) -> list[str]:

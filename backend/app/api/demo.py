@@ -229,7 +229,7 @@ def _parse_testing_guide_md(text: str) -> dict[str, Any]:
 
 @router.get("/testing-guide")
 def get_demo_testing_guide() -> dict[str, Any]:
-    _ensure_demo_enabled()
+    demo_accounts_enabled = get_settings().app_env.lower() != "production"
     guide_path = _find_file(
         [
             "/app/docs/TESTING_GUIDE.md",
@@ -238,5 +238,13 @@ def get_demo_testing_guide() -> dict[str, Any]:
         ]
     )
     if not guide_path:
-        return {"available": False, "overview": "", "status_mapping": [], "scenarios": []}
-    return _parse_testing_guide_md(guide_path.read_text(encoding="utf-8"))
+        return {
+            "available": False,
+            "demo_accounts_enabled": demo_accounts_enabled,
+            "overview": "",
+            "status_mapping": [],
+            "scenarios": [],
+        }
+    parsed = _parse_testing_guide_md(guide_path.read_text(encoding="utf-8"))
+    parsed["demo_accounts_enabled"] = demo_accounts_enabled
+    return parsed

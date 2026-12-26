@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { BookOpen, Eye, EyeOff, KeyRound, Lock, ShieldCheck, UserPlus } from "lucide-react";
 import { BrandLogo } from "../components/BrandLogo";
 import { DemoAccountsModal, TestingGuideModal } from "../components/DemoAccessModals";
 import { Button, ErrorBanner, SuccessBanner } from "../components/ui/Primitives";
 import { useAuth } from "../contexts/AuthContext";
-import { ApiError } from "../services/api";
+import { ApiError, api } from "../services/api";
 
 export function LoginPage({ initialMode = "login" }: { initialMode?: "login" | "register" }) {
   const { user, login, register } = useAuth();
@@ -21,6 +21,14 @@ export function LoginPage({ initialMode = "login" }: { initialMode?: "login" | "
   const [submitting, setSubmitting] = useState(false);
   const [showDemoAccounts, setShowDemoAccounts] = useState(false);
   const [showTestingGuide, setShowTestingGuide] = useState(false);
+  const [demoAccountsEnabled, setDemoAccountsEnabled] = useState(false);
+
+  useEffect(() => {
+    api
+      .getDemoTestingGuide()
+      .then((res) => setDemoAccountsEnabled(Boolean(res.demo_accounts_enabled)))
+      .catch(() => setDemoAccountsEnabled(false));
+  }, []);
 
   if (user) {
     return <Navigate to={user.role === "admin" ? "/admin" : "/dashboard"} replace />;
@@ -256,15 +264,17 @@ export function LoginPage({ initialMode = "login" }: { initialMode?: "login" | "
                 </span>
                 <span className="text-[11px] text-slate-500">Synthetic data only</span>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setShowDemoAccounts(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.1] bg-[#151c24] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-500/40 hover:text-cyan-300"
-                >
-                  <KeyRound className="h-3.5 w-3.5 text-cyan-400" />
-                  Demo Accounts
-                </button>
+              <div className={demoAccountsEnabled ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1"}>
+                {demoAccountsEnabled && (
+                  <button
+                    type="button"
+                    onClick={() => setShowDemoAccounts(true)}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.1] bg-[#151c24] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-500/40 hover:text-cyan-300"
+                  >
+                    <KeyRound className="h-3.5 w-3.5 text-cyan-400" />
+                    Demo Accounts
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setShowTestingGuide(true)}
@@ -284,16 +294,18 @@ export function LoginPage({ initialMode = "login" }: { initialMode?: "login" | "
         </div>
       </main>
 
-      <DemoAccountsModal
-        open={showDemoAccounts}
-        onClose={() => setShowDemoAccounts(false)}
-        onSelectAccount={(selectedEmail, selectedPassword) => {
-          setMode("login");
-          setEmail(selectedEmail);
-          setPassword(selectedPassword);
-          setError(null);
-        }}
-      />
+      {demoAccountsEnabled && (
+        <DemoAccountsModal
+          open={showDemoAccounts}
+          onClose={() => setShowDemoAccounts(false)}
+          onSelectAccount={(selectedEmail, selectedPassword) => {
+            setMode("login");
+            setEmail(selectedEmail);
+            setPassword(selectedPassword);
+            setError(null);
+          }}
+        />
+      )}
       <TestingGuideModal
         open={showTestingGuide}
         onClose={() => setShowTestingGuide(false)}
